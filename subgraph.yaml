@@ -1,0 +1,24 @@
+specVersion: 0.0.4
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: MyTestContract
+    network: sepolia
+    source:
+      address: "0xc7b2f8ed8f910d14fde20484182f38eefdefeaff"
+      abi: MyTestContract
+      startBlock: 9040000
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.6
+      language: wasm/assemblyscript
+      entities:
+        - TransactionRecord
+      abis:
+        - name: MyTestContract
+          file: ./abis/MyTestContract.json
+      eventHandlers:
+        - event: TransactionRecord(indexed address,indexed address,uint256,string,uint256,indexed uint256)
+          handler: handleTransactionRecord
+      file: ./src/mapping.ts

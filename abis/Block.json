@@ -1,0 +1,14 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "name": "blockNumber",
+        "type": "uint256"
+      }
+    ],
+    "name": "BlockProcessed",
+    "type": "event"
+  }
+]

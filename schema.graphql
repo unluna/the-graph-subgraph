@@ -1,0 +1,12 @@
+type TransactionRecord @entity(immutable: true) {
+  id: ID!
+  from: Bytes!
+  to: Bytes!
+  value: BigInt!
+  message: String!
+  timestamp: BigInt!
+  transactionId: BigInt!
+  transactionHash: Bytes!
+  blockNumber: BigInt!
+  logIndex: BigInt!
+}
