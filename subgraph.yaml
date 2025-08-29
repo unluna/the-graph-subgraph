@@ -3,22 +3,21 @@ schema:
   file: ./schema.graphql
 dataSources:
   - kind: ethereum
-    name: MyTestContract
+    name: DataLogger
     network: sepolia
     source:
-      address: "0xc7b2f8ed8f910d14fde20484182f38eefdefeaff"
-      abi: MyTestContract
-      startBlock: 9040000
+      address: "0x0264fae1bab24545d0f53ea8613fbbfb4e1664e3"
+      abi: DataLogger
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.6
       language: wasm/assemblyscript
       entities:
-        - TransactionRecord
+        - DataLogged
       abis:
-        - name: MyTestContract
-          file: ./abis/MyTestContract.json
+        - name: DataLogger
+          file: ./abis/DataLogger.json
       eventHandlers:
-        - event: TransactionRecord(indexed address,indexed address,uint256,string,uint256,indexed uint256)
-          handler: handleTransactionRecord
+        - event: DataLogged(indexed uint256,string,uint256)
+          handler: handleDataLogged
       file: ./src/mapping.ts

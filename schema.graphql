@@ -1,11 +1,12 @@
-type TransactionRecord @entity(immutable: true) {
+
+# 简化：直接索引 DataLogged 事件
+# id = txHash-logIndex，保证唯一
+
+type DataLogged @entity(immutable: true) {
   id: ID!
-  from: Bytes!
-  to: Bytes!
-  value: BigInt!
+  logId: BigInt!
   message: String!
   timestamp: BigInt!
-  transactionId: BigInt!
   transactionHash: Bytes!
   blockNumber: BigInt!
   logIndex: BigInt!

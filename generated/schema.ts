@@ -12,7 +12,7 @@ import {
   Int8,
 } from "@graphprotocol/graph-ts";
 
-export class TransactionRecord extends Entity {
+export class DataLogged extends Entity {
   constructor(id: string) {
     super();
     this.set("id", Value.fromString(id));
@@ -20,26 +20,22 @@ export class TransactionRecord extends Entity {
 
   save(): void {
     let id = this.get("id");
-    assert(id != null, "Cannot save TransactionRecord entity without an ID");
+    assert(id != null, "Cannot save DataLogged entity without an ID");
     if (id) {
       assert(
         id.kind == ValueKind.STRING,
-        `Entities of type TransactionRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`,
+        `Entities of type DataLogged must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`,
       );
-      store.set("TransactionRecord", id.toString(), this);
+      store.set("DataLogged", id.toString(), this);
     }
   }
 
-  static loadInBlock(id: string): TransactionRecord | null {
-    return changetype<TransactionRecord | null>(
-      store.get_in_block("TransactionRecord", id),
-    );
+  static loadInBlock(id: string): DataLogged | null {
+    return changetype<DataLogged | null>(store.get_in_block("DataLogged", id));
   }
 
-  static load(id: string): TransactionRecord | null {
-    return changetype<TransactionRecord | null>(
-      store.get("TransactionRecord", id),
-    );
+  static load(id: string): DataLogged | null {
+    return changetype<DataLogged | null>(store.get("DataLogged", id));
   }
 
   get id(): string {
@@ -55,34 +51,8 @@ export class TransactionRecord extends Entity {
     this.set("id", Value.fromString(value));
   }
 
-  get from(): Bytes {
-    let value = this.get("from");
-    if (!value || value.kind == ValueKind.NULL) {
-      throw new Error("Cannot return null for a required field.");
-    } else {
-      return value.toBytes();
-    }
-  }
-
-  set from(value: Bytes) {
-    this.set("from", Value.fromBytes(value));
-  }
-
-  get to(): Bytes {
-    let value = this.get("to");
-    if (!value || value.kind == ValueKind.NULL) {
-      throw new Error("Cannot return null for a required field.");
-    } else {
-      return value.toBytes();
-    }
-  }
-
-  set to(value: Bytes) {
-    this.set("to", Value.fromBytes(value));
-  }
-
-  get value(): BigInt {
-    let value = this.get("value");
+  get logId(): BigInt {
+    let value = this.get("logId");
     if (!value || value.kind == ValueKind.NULL) {
       throw new Error("Cannot return null for a required field.");
     } else {
@@ -90,8 +60,8 @@ export class TransactionRecord extends Entity {
     }
   }
 
-  set value(value: BigInt) {
-    this.set("value", Value.fromBigInt(value));
+  set logId(value: BigInt) {
+    this.set("logId", Value.fromBigInt(value));
   }
 
   get message(): string {
@@ -118,19 +88,6 @@ export class TransactionRecord extends Entity {
 
   set timestamp(value: BigInt) {
     this.set("timestamp", Value.fromBigInt(value));
-  }
-
-  get transactionId(): BigInt {
-    let value = this.get("transactionId");
-    if (!value || value.kind == ValueKind.NULL) {
-      throw new Error("Cannot return null for a required field.");
-    } else {
-      return value.toBigInt();
-    }
-  }
-
-  set transactionId(value: BigInt) {
-    this.set("transactionId", Value.fromBigInt(value));
   }
 
   get transactionHash(): Bytes {
